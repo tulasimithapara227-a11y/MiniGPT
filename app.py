@@ -21,10 +21,10 @@ def load_model():
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     checkpoint = torch.load(
-        "saved_model/model.pth",
-        map_location=device,
-        weights_only=False
-    )
+    "model.pth",
+    map_location=device,
+    weights_only=False
+)
 
     tokenizer = CharTokenizer(
         "".join(checkpoint["chars"])
