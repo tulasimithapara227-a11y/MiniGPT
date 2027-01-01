@@ -2,7 +2,7 @@
 import torch
 import torch.nn as nn
 
-from model.attention import TransformerBlock
+from attention import TransformerBlock
 
 
 class GPTLanguageModel(nn.Module):
