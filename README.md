@@ -18,12 +18,6 @@ with character-level tokenization and causal self-attention.
 - Conversation history
 - Model evaluation
 
-
-
- streamlit
-torch
-numpy
-
 ## Technologies Used
 - Python
 - PyTorch
