@@ -2,8 +2,8 @@
 import streamlit as st
 import torch
 
-from tokenizer.tokenizer import CharTokenizer
-from model.gpt_model import GPTLanguageModel
+from tokenizer import CharTokenizer
+from gpt_model import GPTLanguageModel
 
 
 # Page configuration
