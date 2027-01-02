@@ -2,8 +2,8 @@
 import streamlit as st
 import torch
 
-from tokenizer import CharTokenizer
-from gpt_model import GPTLanguageModel
+from tokenizer.tokenizer import CharTokenizer
+from model.gpt_model import GPTLanguageModel
 
 
 # Page configuration
@@ -21,10 +21,10 @@ def load_model():
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     checkpoint = torch.load(
-    "model.pth",
-    map_location=device,
-    weights_only=False
-)
+        "saved_model/model.pth",
+        map_location=device,
+        weights_only=False
+    )
 
     tokenizer = CharTokenizer(
         "".join(checkpoint["chars"])
@@ -47,6 +47,7 @@ def load_model():
 model, tokenizer, device = load_model()
 
 
+
 # Generate response
 
 def generate_response(prompt, history):
@@ -61,7 +62,14 @@ def generate_response(prompt, history):
 
         conversation += "user: " + prompt + "\nassistant:"
 
-        # Keep prompt within model block size
+        # Remove characters not present in training data
+        allowed_chars = set(tokenizer.chars)
+
+        conversation = "".join(
+            char for char in conversation
+            if char in allowed_chars
+        )
+
         encoded = tokenizer.encode(conversation)
         encoded = encoded[-model.block_size:]
 
@@ -78,15 +86,14 @@ def generate_response(prompt, history):
             )
 
         generated_tokens = output[0].tolist()[len(encoded):]
-        response = generate_response(
-    prompt,
-    st.session_state.messages[:-1]
-)
+
+        response = tokenizer.decode(generated_tokens)
 
         return response.strip() or "I am still learning!"
 
-    except KeyError:
-        return "Please use characters available in my training dataset."
+    except Exception as e:
+        return f"Error: {e}"
+
 
 
 
